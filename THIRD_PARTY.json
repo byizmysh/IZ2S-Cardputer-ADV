@@ -6,7 +6,7 @@
     "spdx": "GPL-2.0-or-later",
     "scope": "Independently authored IZMYSH code only; explicit component licenses and prior grants remain applicable",
     "notice": "COPYRIGHT",
-    "details": "LICENSE-SCOPE.md"
+    "details": "LICENSING.md"
   },
   "firmwareNotices": "esp32/THIRD_PARTY_NOTICES.md",
   "transportProvenance": "esp32/upstream/PROVENANCE.md",
