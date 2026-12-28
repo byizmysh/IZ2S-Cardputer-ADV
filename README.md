@@ -4,24 +4,27 @@
 
 **IZ2S ADV** is firmware for the [M5Stack Cardputer ADV](https://github.com/m5stack/M5Cardputer). Install it from your computer, then use the Cardputer to transfer the **DualBoot (IZ2S + KaiHEN)** save to a Nintendo Switch 2 through a local wireless lobby (WIRELESS/LDN) in **Civilization VII**.
 
-> [!WARNING]
-> The desktop installer always performs a full install. Depending on the partition layout, it may erase **all data on your Cardputer**. Back up your Cardputer and the console’s microSD card before you start.
+## YOU MUST DOWNLOAD [`iz2sciv-core-sd.zip`](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.7.0/iz2sciv-core-sd.zip) FROM IZ2S-Panel
+
+**The ADV installers do not include this archive.** The [IZ2S Platform 0.7.0 release](https://github.com/byizmysh/IZ2S-Platform/releases/tag/v0.7.0) hosts the 86.6 MB package for the Nintendo Switch 2 microSD card. It includes both IZ2S and [KaiHEN 20261219.1](https://github.com/SeanHeuc/kaihen/releases/tag/20261219.1).
 
 ## Downloads
 
-Download **two separate ZIP files**. Choose the Switch 2 microSD package and one installer for your computer.
+Download **two ZIP files** — the [microSD package](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.7.0/iz2sciv-core-sd.zip) and **one installer** from the table.
 
-| Destination | File |
-| --- | --- |
-| Nintendo Switch 2 microSD | [`iz2sciv-core-sd.zip`](https://github.com/byizmysh/IZ2S-Platform/releases/latest/download/iz2sciv-core-sd.zip) from the [latest IZ2S Platform release](https://github.com/byizmysh/IZ2S-Platform/releases/latest) |
-| Windows x64 | [`IZ2S-ADV-Loader-Windows-x64.zip`](https://github.com/byizmysh/IZ2S-Cardpuder-ADV/releases) |
-| macOS · Intel and Apple Silicon | [`IZ2S-ADV-Loader-macOS.zip`](https://github.com/byizmysh/IZ2S-Cardpuder-ADV/releases) |
-| Linux x64 | [`IZ2S-ADV-Loader-Linux-x64.zip`](https://github.com/byizmysh/IZ2S-Cardpuder-ADV/releases) |
-| Linux ARM64 | [`IZ2S-ADV-Loader-Linux-arm64.zip`](https://github.com/byizmysh/IZ2S-Cardpuder-ADV/releases) |
+| Operating system | Download | Size |
+| --- | --- | ---: |
+| Windows x64 | [`IZ2S-ADV-Loader-Windows-x64.zip`](https://github.com/byizmysh/IZ2S-Cardpuder-ADV/releases/download/v0.7.0/IZ2S-ADV-Loader-Windows-x64.zip) | 4.62 MB |
+| macOS (Intel and Apple Silicon) | [`IZ2S-ADV-Loader-macOS.zip`](https://github.com/byizmysh/IZ2S-Cardpuder-ADV/releases/download/v0.7.0/IZ2S-ADV-Loader-macOS.zip) | 8.9 MB |
+| Linux x64 | [`IZ2S-ADV-Loader-Linux-x64.zip`](https://github.com/byizmysh/IZ2S-Cardpuder-ADV/releases/download/v0.7.0/IZ2S-ADV-Loader-Linux-x64.zip) | 4.55 MB |
+| Linux ARM64 | [`IZ2S-ADV-Loader-Linux-arm64.zip`](https://github.com/byizmysh/IZ2S-Cardpuder-ADV/releases/download/v0.7.0/IZ2S-ADV-Loader-Linux-arm64.zip) | 4.27 MB |
 
-The microSD archive downloads directly. For desktop builds, find the filename under **Assets** on the [ADV releases page](https://github.com/byizmysh/IZ2S-Cardpuder-ADV/releases). An empty page means no builds have been published yet.
+**SHA-256 checksums** · [Switch 2 microSD package](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.7.0/SHA256SUMS.txt) · [Desktop installers](https://github.com/byizmysh/IZ2S-Cardpuder-ADV/releases/download/v0.7.0/SHA256SUMS.txt)
 
 ### Requirements
+
+> [!WARNING]
+> The desktop installer always performs a full install. Depending on the partition layout, it may erase **all data on your Cardputer**. Back up your Cardputer and the console’s microSD card before you start.
 
 - A **Cardputer ADV** with an ESP32-S3FN8 and 8 MiB of flash, plus a USB-C data cable.
 - A **computer** with Chrome, Edge, or another Chromium browser that supports [Web Serial](https://github.com/whatwg/serial). Once you have the archives, the installer works offline.
@@ -44,9 +47,9 @@ The file must contain all four fields below. Each value must be 16 bytes, writte
 
 ### 1. Prepare the Switch 2 microSD card
 
-If the card already contains IZ2S, check the [upgrade instructions in the release notes](https://github.com/byizmysh/IZ2S-Platform/releases) first. Do not merge files from different versions.
+If the card already contains IZ2S, check the [upgrade instructions in the release notes](https://github.com/byizmysh/IZ2S-Platform/releases/tag/v0.7.0) first. Do not merge files from different versions.
 
-Extract the **contents** of [`iz2sciv-core-sd.zip`](https://github.com/byizmysh/IZ2S-Platform/releases/latest/download/iz2sciv-core-sd.zip) directly to the root of the card. Keep your `Nintendo/` folder and personal files. For [IZ2S 0.7.0](https://github.com/byizmysh/IZ2S-Platform/releases/tag/v0.7.0), the following items should appear at the root.
+Extract the **contents** of [`iz2sciv-core-sd.zip`](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.7.0/iz2sciv-core-sd.zip) directly to the root of the card. Keep your `Nintendo/` folder and personal files. For [IZ2S 0.7.0](https://github.com/byizmysh/IZ2S-Platform/releases/tag/v0.7.0), the following items should appear at the root.
 
 ```text
 microSD/
