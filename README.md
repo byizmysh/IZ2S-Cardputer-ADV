@@ -2,7 +2,7 @@
 
 [Downloads](#downloads) · [Installation](#installation) · [Updates](#updating-through-launcher) · [Troubleshooting](#troubleshooting) · [For developers](#for-developers) · [Authors](#authors-upstream-work-and-licenses)
 
-**IZ2S ADV** is firmware for the [M5Stack Cardputer ADV](https://github.com/m5stack/M5Cardputer). Install it from your computer, then use the Cardputer to transfer the **DualBoot (IZ2S + KaiHEN)** save to a Nintendo Switch 2 through a local wireless lobby (WIRELESS/LDN) in **Civilization VII**.
+**IZ2S ADV** is firmware for the M5Stack Cardputer ADV. Install it from your computer, then use the Cardputer to transfer the **DualBoot (IZ2S + KaiHEN)** save to a Nintendo Switch 2 through a local wireless lobby (WIRELESS/LDN) in **Civilization VII**.
 
 > [!WARNING]
 > The desktop installer always performs a full install. Depending on the partition layout, it may erase **all data on your Cardputer**. Back up your Cardputer and the console’s microSD card before you start.
