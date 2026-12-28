@@ -4,13 +4,12 @@
 
 **IZ2S ADV** is firmware for the [M5Stack Cardputer ADV](https://github.com/m5stack/M5Cardputer). Install it from your computer, then use the Cardputer to transfer the **DualBoot (IZ2S + KaiHEN)** save to a Nintendo Switch 2 through a local wireless lobby (WIRELESS/LDN) in **Civilization VII**.
 
-## YOU MUST DOWNLOAD [`iz2sciv-core-sd.zip`](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.7.0/iz2sciv-core-sd.zip) FROM IZ2S-Panel
-
-**The ADV installers do not include this archive.** The [IZ2S Platform 0.7.0 release](https://github.com/byizmysh/IZ2S-Platform/releases/tag/v0.7.0) hosts the 86.6 MB package for the Nintendo Switch 2 microSD card. It includes both IZ2S and [KaiHEN 20261219.1](https://github.com/SeanHeuc/kaihen/releases/tag/20261219.1).
+> [!WARNING]
+> The desktop installer always performs a full install. Depending on the partition layout, it may erase **all data on your Cardputer**. Back up your Cardputer and the console’s microSD card before you start.
 
 ## Downloads
 
-Download **two ZIP files** — the [microSD package](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.7.0/iz2sciv-core-sd.zip) and **one installer** from the table.
+Download **two separate ZIP files**. Choose the [Switch 2 microSD package](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.7.0/iz2sciv-core-sd.zip) and one installer for your computer.
 
 | Operating system | Download | Size |
 | --- | --- | ---: |
@@ -22,9 +21,6 @@ Download **two ZIP files** — the [microSD package](https://github.com/byizmysh
 **SHA-256 checksums** · [Switch 2 microSD package](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.7.0/SHA256SUMS.txt) · [Desktop installers](https://github.com/byizmysh/IZ2S-Cardpuder-ADV/releases/download/v0.7.0/SHA256SUMS.txt)
 
 ### Requirements
-
-> [!WARNING]
-> The desktop installer always performs a full install. Depending on the partition layout, it may erase **all data on your Cardputer**. Back up your Cardputer and the console’s microSD card before you start.
 
 - A **Cardputer ADV** with an ESP32-S3FN8 and 8 MiB of flash, plus a USB-C data cable.
 - A **computer** with Chrome, Edge, or another Chromium browser that supports [Web Serial](https://github.com/whatwg/serial). Once you have the archives, the installer works offline.
@@ -47,9 +43,11 @@ The file must contain all four fields below. Each value must be 16 bytes, writte
 
 ### 1. Prepare the Switch 2 microSD card
 
+Download [`iz2sciv-core-sd.zip`](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.7.0/iz2sciv-core-sd.zip) (86.6 MB) from the [IZ2S Platform 0.7.0 release](https://github.com/byizmysh/IZ2S-Platform/releases/tag/v0.7.0). This is the same microSD package used by IZ2S-Panel. It includes IZ2S and [KaiHEN 20261219.1](https://github.com/SeanHeuc/kaihen/releases/tag/20261219.1) and comes separately from the ADV installer.
+
 If the card already contains IZ2S, check the [upgrade instructions in the release notes](https://github.com/byizmysh/IZ2S-Platform/releases/tag/v0.7.0) first. Do not merge files from different versions.
 
-Extract the **contents** of [`iz2sciv-core-sd.zip`](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.7.0/iz2sciv-core-sd.zip) directly to the root of the card. Keep your `Nintendo/` folder and personal files. For [IZ2S 0.7.0](https://github.com/byizmysh/IZ2S-Platform/releases/tag/v0.7.0), the following items should appear at the root.
+Extract the contents of the archive directly to the root of the Switch 2 microSD card. Keep your `Nintendo/` folder and personal files. Check that the card has the following layout.
 
 ```text
 microSD/
