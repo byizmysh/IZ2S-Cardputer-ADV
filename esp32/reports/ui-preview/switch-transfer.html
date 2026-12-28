@@ -1,0 +1,58 @@
+<!doctype html><meta charset="utf-8"><title>OriginalLoader host preview — not a Switch capture</title>
+<body><script>
+// Headless preview scheduler only; firmware keeps native requestAnimationFrame.
+window.requestAnimationFrame=f=>setTimeout(f,16);
+    window.log = function lazyLog(msg) {
+        var MAX  = 37;
+        var COLS = 146;
+        var FS   = window.innerHeight / MAX * 0.95;
+
+        var pre = document.createElement('pre');
+        Object.assign(pre.style, {
+            position:  'fixed',
+            top:       '0',
+            left:      '0',
+            right:     '0',
+            bottom:    '0',
+            margin:    '0',
+            padding:   '8px',
+            overflow:  'hidden',
+            fontFamily:'monospace',
+            fontSize:  FS + 'px',
+            lineHeight:'1.0',
+            background:'#000',
+            color:     '#fff',
+            whiteSpace:'pre',
+        });
+        var consoleFrame = createConsoleFrame(document, window, pre, {"phase":"INITIAL BOOT"});
+
+        var lines = [];
+
+        function splitToRows(text) {
+            if (!text) return ['\u00A0'];
+            var rows = [], t = text;
+            while (t.length > COLS) { rows.push(t.slice(0, COLS)); t = t.slice(COLS); }
+            rows.push(t);
+            return rows;
+        }
+
+        var tail = Promise.resolve();
+
+        window.log = function log(msg) {
+            tail = tail.then(function() {
+                String(msg).split('\n').forEach(function(part) {
+                    splitToRows(part).forEach(function(row) { lines.push(row); });
+                });
+                while (lines.length > MAX) lines.shift();
+                pre.textContent = lines.join('\n');
+                consoleFrame.append(msg);
+                return new Promise(resolve => requestAnimationFrame(resolve));
+            });
+            return tail;
+        };
+
+        return window.log(msg);
+    };
+
+
+(async()=>{for(const text of ["IZCIV by IZMYSH","Awaiting payload at WIRELESS lobby:9026","Executing payload...","IZ2SCiv persistence installer ready.","Installer ready.","Executed successfully","Awaiting payload at WIRELESS lobby:9026","Executing payload...","Template 1/4 received.","Executed successfully","Awaiting payload at WIRELESS lobby:9026"])await log(text);window.__previewReady=true;})();</script>

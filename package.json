@@ -1,0 +1,17 @@
+{
+  "name": "iz2s-cardputer-adv",
+  "version": "0.7.0",
+  "private": true,
+  "description": "IZ2S 0.7.0 loader firmware for M5Stack Cardputer ADV",
+  "engines": {
+    "node": ">=20.20"
+  },
+  "scripts": {
+    "check": "sh esp32/tests/run-host.sh"
+  },
+  "license": "GPL-2.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/byizmysh/IZ2S-Platform.git"
+  }
+}

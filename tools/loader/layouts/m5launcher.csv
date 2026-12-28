@@ -1,0 +1,8 @@
+# Name, Type, SubType, Offset, Size, Flags
+nvs, data, nvs, 0x9000, 0x5000,
+otadata, data, ota, 0xE000, 0x2000,
+app0, app, test, 0x10000, 0x150000,
+coredump, data, coredump, 0x160000, 0x10000,
+IZ2S-CIV7, app, ota_0, 0x170000, 0x48F000,
+iz2s_payload, data, 0x40, 0x5FF000, 0x200000,
+iz2s_keys, data, 0x40, 0x7FF000, 0x1000,

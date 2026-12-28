@@ -1,0 +1,32 @@
+{
+  "project": "ADV-fast",
+  "version": "0.7.0",
+  "target": "M5Stack Cardputer ADV / ESP32-S3",
+  "projectLicense": {
+    "spdx": "GPL-2.0-or-later",
+    "scope": "Independently authored IZMYSH code only; explicit component licenses and prior grants remain applicable",
+    "notice": "COPYRIGHT",
+    "details": "LICENSE-SCOPE.md"
+  },
+  "firmwareNotices": "esp32/THIRD_PARTY_NOTICES.md",
+  "transportProvenance": "esp32/upstream/PROVENANCE.md",
+  "componentNotices": [
+    "engines/iz2sciv-core/THIRD_PARTY_NOTICES.md",
+    "engines/iz2sciv-core/connection/THIRD_PARTY_NOTICES.md"
+  ],
+  "runtimeProvenance": "engines/iz2sciv-core/load-game-runtime/provenance.json",
+  "runtimeLicenses": "iz2s/licenses/ in the external stock SD kit; runtime binaries are not vendored",
+  "dependencyLocks": [
+    "engines/iz2sciv-core/package-lock.json"
+  ],
+  "externalBuildInput": "Verified stock IZ2S 0.7.0 install kit via --install-kit; extracted SD files via IZ2S_SD_ROOT",
+  "desktopLoader": {
+    "source": "tools/loader",
+    "notices": "tools/loader/assets/LICENSE-esptool-js.txt",
+    "dependencies": [
+      "esptool-js 0.5.6 (Apache-2.0)",
+      "pako (MIT/Zlib)"
+    ]
+  },
+  "launcherArchive": "dist/launcher/IZ2S-ADV-0.7.0-Launcher.zip"
+}

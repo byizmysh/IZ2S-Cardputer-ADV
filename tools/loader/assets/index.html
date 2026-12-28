@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="google" content="notranslate">
+<title>IZ2S ADV Installer</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d131e'/%3E%3Cpath d='M14 18h8v28h-8zm12 0h8l10 18V18h8v28h-8L34 28v18h-8z' fill='%234cdebd'/%3E%3C/svg%3E">
+</head>
+<body class="notranslate">
+<main class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1>IZ2S <b>ADV</b></h1>
+      <span class="version">v<span id="version">0.7.0</span></span>
+    </div>
+    <details class="language-switch" id="language-switch">
+      <summary>
+        <span class="visually-hidden" data-i18n="language">Language</span>
+        <span id="current-language" lang="en">English</span>
+      </summary>
+      <div class="language-options" id="language-options" role="group" aria-label="Language"></div>
+    </details>
+  </header>
+
+  <div id="browser-warning" class="notice hidden" role="status">
+    <strong data-i18n="browserTitle">This browser does not support Web Serial.</strong>
+    <span data-i18n="browserHelp">Open the installer in Chrome, Edge, or another Chromium browser with Web Serial support.</span>
+  </div>
+
+  <section class="card" id="step-connect" aria-labelledby="connect-title">
+    <div class="step" aria-hidden="true">1</div>
+    <div class="step-body">
+      <h2 id="connect-title" data-i18n="connectTitle">Connect your Cardputer ADV</h2>
+      <p class="lead" data-i18n="connectLead">Turn off the ADV. Hold <kbd data-part="hold">G0</kbd> while plugging in the USB cable, then release <kbd data-part="release">G0</kbd>.</p>
+      <p class="muted" data-i18n="connectHint">The screen stays blank in loader mode. Keep this page open while the installer checks the device.</p>
+      <button id="connect-btn" class="btn primary" type="button" data-i18n="connect" disabled>Connect ADV</button>
+      <div id="connect-status" class="status" role="status"></div>
+      <dl id="device-info" class="device hidden">
+        <div class="device-row"><dt data-i18n="device">Device</dt><dd id="device-name">—</dd></div>
+        <div class="device-row"><dt>MAC</dt><dd id="device-mac">—</dd></div>
+        <div class="device-row"><dt data-i18n="mode">Install mode</dt><dd id="device-layout">—</dd></div>
+        <div class="device-row"><dt data-i18n="target">Flash addresses</dt><dd id="device-payload">—</dd></div>
+        <div class="device-row"><dt data-i18n="keys">Keys</dt><dd id="device-keys">—</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="card locked" id="step-install" aria-labelledby="install-title">
+    <div class="step" aria-hidden="true">2</div>
+    <div class="step-body">
+      <h2 id="install-title" data-i18n="installTitle">Install IZ2S ADV</h2>
+      <p class="lead" data-i18n="installLead">The installer writes the firmware, payload, and a record built from your prod.keys file.</p>
+      <p id="payload-note" class="muted" data-i18n="layoutPending">Connect the ADV to check for M5Launcher and see which areas of flash will be erased.</p>
+      <div id="warning-box" class="warning hidden">
+        <strong id="warning-title"></strong>
+        <p id="warning-text"></p>
+        <label class="confirm"><input id="erase-confirm" type="checkbox"><span id="confirm-text"></span></label>
+      </div>
+      <div class="keys-box">
+        <div class="keys-heading"><strong>prod.keys</strong><span class="required" data-i18n="required">Required</span></div>
+        <label class="btn ghost file-picker">
+          <span data-i18n="chooseFile">Choose prod.keys</span>
+          <input id="keys-file" class="visually-hidden" type="file" accept=".keys,text/plain" aria-describedby="keys-hint" aria-required="true">
+        </label>
+        <p id="keys-hint" class="muted small" data-i18n="keysHint">Your browser reads the file locally. Only the 76-byte CIVK record is written to <code data-part="partition">iz2s_keys</code>. No keys are sent to the local server.</p>
+        <div id="keys-status" class="status" role="status"></div>
+      </div>
+      <div class="install-controls">
+        <button id="install-btn" class="btn primary" type="button" data-i18n="install" disabled>Install</button>
+        <div class="progress-wrap">
+          <div class="progress" id="progress" role="progressbar" aria-labelledby="progress-step" aria-valuenow="0"><div id="progress-bar"></div></div>
+          <div class="progress-label"><span id="progress-step" data-i18n="ready">Ready</span><span id="progress-text" aria-hidden="true">0%</span></div>
+        </div>
+      </div>
+      <div id="install-status" class="status" role="status"></div>
+    </div>
+  </section>
+
+  <section class="card done hidden" id="step-done" aria-labelledby="done-title">
+    <div class="step done-mark" aria-hidden="true">✓</div>
+    <div class="step-body">
+      <h2 id="done-title" data-i18n="doneTitle" tabindex="-1">IZ2S ADV <span id="done-version" data-part="version">0.7.0</span> is installed</h2>
+      <p id="done-layout" class="muted"></p>
+      <ol class="next">
+        <li data-i18n="nextPower">Unplug the USB cable and turn on the ADV normally.</li>
+        <li data-i18n="nextDownload">Download <a data-part="archive" href="https://github.com/byizmysh/IZ2S-Platform/releases/tag/v0.7.0" target="_blank" rel="noopener noreferrer">iz2sciv-core-sd.zip</a> and copy it to the root of your Switch microSD card.</li>
+        <li data-i18n="nextLanguage">On the Switch, set the system language to English using <b data-part="path">HOME → System Settings → System → Language → English</b>.</li>
+        <li data-i18n="nextLobby">Create a new wireless lobby in <b data-part="path">Civilization VII 1.0.0 → Multiplayer → Wireless → Create Game → Host Lobby</b>.</li>
+        <li data-i18n="nextTransfer">Press <kbd data-part="key">Enter</kbd> on the ADV to install the save.</li>
+        <li data-i18n="nextLoad">After the transfer, close the game with <b data-part="close">HOME → X</b>. Reopen Civilization VII 1.0.0 and select <b data-part="load">Load Game</b>.</li>
+        <li class="danger" data-i18n="nextFreeze">If the console freezes, hold <kbd data-part="key">Power</kbd> for 15 seconds and try again.</li>
+      </ol>
+      <button id="restart-btn" class="btn ghost" type="button" data-i18n="restart">Install again</button>
+    </div>
+  </section>
+
+  <details class="log">
+    <summary data-i18n="details">Technical details</summary>
+    <pre id="log" tabindex="0"></pre>
+  </details>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

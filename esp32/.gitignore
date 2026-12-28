@@ -1,0 +1,12 @@
+/build/
+/dist/
+/firmware/build/
+/firmware/sdkconfig
+/firmware/sdkconfig.old
+**/node_modules/
+**/chat_payload.h
+**/pc_commands.h
+**/__pycache__/
+prod.keys
+keys.bin
+/reports/**/*.ppm

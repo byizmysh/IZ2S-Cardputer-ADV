@@ -1,0 +1,6 @@
+# Name, Type, SubType, Offset, Size, Flags
+nvs, data, nvs, 0x9000, 0x6000,
+phy_init, data, phy, 0xF000, 0x1000,
+IZ2S-CIV7, app, factory, 0x10000, 0x5EF000,
+iz2s_payload, data, 0x40, 0x5FF000, 0x200000,
+iz2s_keys, data, 0x40, 0x7FF000, 0x1000,

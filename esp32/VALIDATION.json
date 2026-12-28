@@ -1,0 +1,283 @@
+{
+  "format": "iz2s.esp32.validation.v1",
+  "validatedDate": "2026-12-05",
+  "release": "0.5.0-OriginalLoader-TCP",
+  "branch": "iz2s-esp32",
+  "baselineCommit": "e41a9eee3a6feb9de35a647c0a38f38c9c6ceefa",
+  "board": "M5Stack Cardputer ADV",
+  "toolchain": "ESP-IDF v6.1",
+  "status": "Firmware flashed with full readback; owner confirmed ADV controls, same-lobby installation and Load Game after full Switch restart. DualBoot frontend paths, repeat runs and timings pending.",
+  "features": [
+    "Original PC TCP listener over the same WIRELESS lobby; no ADV access point or network switching",
+    "19 chat fragments; six exact Panel programs with four 400000-character template stages",
+    "Byte-identical common PC save and unchanged subsequent Load Game",
+    "Existing three-row menu, cancellation boundary, T, G0 and USB commands retained",
+    "Same Panel SD files; full optional DualBoot package includes verified official KaiHEN"
+  ],
+  "firmware": {
+    "file": "firmware.bin",
+    "role": "application",
+    "bytes": 738640,
+    "sha256": "71ad68d49fdb117a66f88cadb8066934f1c9a0d6bbf834d659616b172eb4d9fd",
+    "appSlotBytes": 851968,
+    "appSlotFreeBytes": 113328,
+    "deployment": "existing IZ2S-CIV7 OTA2 slot only; fresh backup and prewrite match; all 8 MiB read back and equal before reset"
+  },
+  "payload": {
+    "file": "payload.bin",
+    "role": "payload",
+    "bytes": 2097152,
+    "sha256": "c04e59dd21ec52eaeb2145d6f002665a650404c6315ad600dc77909c65ae2c6b"
+  },
+  "originalArtifacts": {
+    "format": "iz2s.original-050.v1",
+    "baselineCommit": "e41a9eee3a6feb9de35a647c0a38f38c9c6ceefa",
+    "loaderSourceSha256": "0bf0f313876f57fdecce5515cd4247083f6fe4e7cf633d112077a1157de608bd",
+    "codecSourceSha256": "3e215e42c8708ba0c32b8b7512a8532c10a9dd57fa70c2044c4c7a74e538100d",
+    "standalone": {
+      "bytes": 504648,
+      "sha256": "678b4bd614c96c98b21d675c5d14010565552e5cab0c694c8ec856f099b0af54"
+    },
+    "stage": {
+      "bytes": 187700,
+      "sha256": "f2a36dfd185506b60c557f7e547bf4ba9e9ce2f6061f7569188c96d4aa5a7565"
+    },
+    "installer": {
+      "bytes": 210077,
+      "sha256": "ff3f8bdb22f167803c580afdf4744829edf067a15f9391cd67f764b03a8424ed"
+    },
+    "template": {
+      "bytes": 1159730,
+      "sha256": "32fa8a0d6dd0a480d8e541e63ea44c4619bc6f7be4282cfc3cb6a4f6d305dfae"
+    },
+    "save": {
+      "bytes": 1535335,
+      "sha256": "bf2cf9c421b341af66c5363f91d978cbf454af871058ba509473512f3f332f53"
+    }
+  },
+  "parityReport": "esp32/reports/tcp-loader-parity.json",
+  "checks": {
+    "layout": "passed",
+    "pythonToolTests": 32,
+    "nodeBundleTests": 4,
+    "originalLoaderTests": 7,
+    "realGeneratedChatFragments": 19,
+    "originalLoaderScope": "Only four network statements adapted; reverse substitutions restore exact e41a9ee text. Stock TCP listener and all non-network code unchanged.",
+    "generatedCChatRoundTrip": "passed: generated C literals compile; actual chat handlers decode to the adapted loader",
+    "actualTcpSender": "ASan/UBSan: six exact PC programs, partial sends, EAGAIN, half-close, template retry, early/late cancel, explicit failure, lost/reset/timed-out final reply, false marker rejection",
+    "actualReceiverSave": "Original PC bootstrap/codec/installer and final wrapper with simulated FS: exact PC save, one commit, readback before success, dispose; commit/readback faults reported",
+    "ldnNetif": "ASan/UBSan: bounded frames, pbuf ownership on driver/allocation/input failures, synchronous close, late RX/TX rejection, repeat startup",
+    "originalPcBuildCompatibilityTests": 5,
+    "loadGameMemoryTests": 2,
+    "loadGameIoTests": 4,
+    "sdVerificationTests": 18,
+    "uiAddressAndUndefinedSanitizers": "passed; existing three-row UI preserved",
+    "installerControlAddressAndUndefinedSanitizers": "passed including 200 cancel/start boundary races",
+    "storageAddressAndUndefinedSanitizers": "passed; leak detection disabled",
+    "firmwareBuild": "passed with ESP-IDF 6.1",
+    "sourceImageBinding": {
+      "passed": true,
+      "sources": 102,
+      "buildRecordSha256": "f46cfec7ed32edd5501a46907c30c428dcc0a18f17164a280f5aa46f20516f22"
+    },
+    "payloadOriginalBaseline": "passed: all five original artifacts plus actual payload content and exported save",
+    "flashPackageReadOnlyCheck": "passed; no device opened",
+    "archiveValidation": {
+      "releaseArchive": {
+        "file": "IZ2S-ESP32-0.5.0-Cardputer-ADV-TCP.zip",
+        "bytes": 85075572,
+        "sha256": "8c1c85366df957ebd548e6972840aab1fabac29be2c20fc91a33f1c80f439c69"
+      },
+      "switchSdPackage": {
+        "file": "IZ2S-ESP32-0.5.0-OriginalLoader-TCP-DualBoot-Switch-SD.zip",
+        "bytes": 103390262,
+        "sha256": "68e5669ead3fe577da86fa7e38b87b9beb4c04199ce0ac278f392affda563591",
+        "officialFiles": 15,
+        "activeMode": "dual",
+        "files": 172
+      },
+      "basePcFilesUnchanged": 112,
+      "unpackedChecksums": 171,
+      "unpackedSourceAndImageVerified": true,
+      "firmwareEqualsFullDeviceReadback": true
+    },
+    "commonPcSdCompatibility": {
+      "baseZipByteIdenticalToE41a9ee": true,
+      "unchangedPcFiles": 112,
+      "pcSdZipSha256": "4ee4921110101149fe15bd28e042b59654c28dc5c51fe51f95ef157429ad4042",
+      "modifiedPcFiles": 0,
+      "advSpecificRuntimeFiles": 0,
+      "report": "esp32/reports/common-sd-compatibility.json"
+    },
+    "previews": "ADV menu and confirmation previews regenerated from the actual C renderer, 240x135 scaled 3x; native Switch logger illustrations remain host previews, not hardware captures."
+  },
+  "hardware": {
+    "flashed": true,
+    "device": {
+      "chip": "ESP32-S3 revision 0.2",
+      "flashBytes": 8388608,
+      "mac": "80:45:6b:76:ee:8c"
+    },
+    "freshBackup": true,
+    "prewriteWholeFlashCompared": true,
+    "wholeFlashComparedAfterInstall": true,
+    "bytesCompared": 8388608,
+    "beforeSha256": "3af6a58a1afdcd3ea7ba83cfc450da293c76a975053f78819430aaf40eab26b5",
+    "afterSha256": "72506c1eb342c51ce513502678fd2e3bcf6fd39ce2d357f0ca11b104e8507a0d",
+    "writtenRanges": [
+      {
+        "file": "application-slot.bin",
+        "offset": 5308416,
+        "bytes": 851968,
+        "sha256": "b43889b1fda489e05996e84670671005122a1adf4433b59dc34a500046001259"
+      }
+    ],
+    "payloadAlreadyMatched": true,
+    "payloadWritten": false,
+    "allOtherFlashBytesPreserved": true,
+    "preserved": [
+      "bootloader",
+      "partition table",
+      "M5Launcher",
+      "NVS",
+      "OTA selection",
+      "YaOS",
+      "WiFi Audit and its data",
+      "keys",
+      "payload",
+      "all other partitions"
+    ],
+    "cardputerSdTouched": false,
+    "resetPerformedBeforeVerification": false,
+    "softwareResetPerformed": false,
+    "cardputerLcdVerified": true,
+    "cardputerKeyboardVerified": true,
+    "bootThroughM5LauncherVerified": true,
+    "usbControlVerified": false,
+    "ldnInstallationVerified": true,
+    "consoleInstallationAttemptsStarted": 1,
+    "consoleInstallationsVerified": 1,
+    "consoleLoadGameVerified": true,
+    "consoleModesVerified": false,
+    "privateEvidence": "Fresh backup, plan, one-use app-only update script and complete prewrite/readback stored outside Git and public ZIPs in device-backups/cardputer-adv/2026-12-05-original-loader-tcp-jtly2w93.",
+    "pending": [
+      "Backspace, G0 and USB commands on this build",
+      "Both DualBoot frontend paths R+A/L+A, including actual KaiHEN launch",
+      "Repeated Load Game with ADV and PC off; exact attempt count and phase timings"
+    ],
+    "ownerStartupEvidence": "Owner answered \"Yes, the menu opened\" after normal startup through M5Launcher.",
+    "ownerControlEvidence": "Owner answered \"Yes, everything worked\": digits/arrows, Enter then Esc closes confirmation, Enter twice starts search, T changes theme, Esc gives CANCELLED, immediate repeat and cancellation without reboot.",
+    "verifiedControls": [
+      "digits 1/2/3",
+      "arrows",
+      "two-Enter start",
+      "confirmation Esc",
+      "search Esc and CANCELLED",
+      "immediate repeat without reboot",
+      "T during search"
+    ],
+    "ownerInstallationEvidence": "Owner answered \"It worked.\" to the same-lobby installation check. Exact final log text and elapsed time were not supplied.",
+    "ownerLoadGameEvidence": "Owner reported \"Load Game also worked after a full Switch restart\".",
+    "reportedSuccessfulLoadGames": 1,
+    "totalLoadGameAttempts": null,
+    "attemptCountScope": "One successful installation check and one successful Load Game were reported; exact retries/total attempts were not supplied."
+  },
+  "switchSdPackage": {
+    "file": "IZ2S-ESP32-0.5.0-OriginalLoader-TCP-DualBoot-Switch-SD.zip",
+    "bytes": 103390262,
+    "sha256": "68e5669ead3fe577da86fa7e38b87b9beb4c04199ce0ac278f392affda563591",
+    "officialFiles": 15,
+    "activeMode": "dual",
+    "files": 172
+  },
+  "releaseArchive": {
+    "file": "IZ2S-ESP32-0.5.0-Cardputer-ADV-TCP.zip",
+    "bytes": 85075572,
+    "sha256": "8c1c85366df957ebd548e6972840aab1fabac29be2c20fc91a33f1c80f439c69"
+  },
+  "keysIncluded": false,
+  "cardputerSdRequired": false,
+  "performance": {
+    "switchTimingMeasured": false,
+    "lobbySeconds": null,
+    "deliverySeconds": null,
+    "writeVerifySeconds": null,
+    "loadGameSeconds": null,
+    "timingInstrumentation": "ldn_connect_ms, civ7_lobby_ms, chat_ms, receiver_ready_ms, delivery_ms, write_verify_ms; Load Game timed separately by owner."
+  },
+  "switchStartDiagnosis": {
+    "canaryRegressionRootCaused": false,
+    "canaryReliabilityFixClaimed": false,
+    "timingAndCanarySourcesMatchBaseline": true,
+    "onRepeat": "Preserve lines before and after the stopping point before reboot."
+  },
+  "menu": {
+    "order": [
+      "IZ2S",
+      "KaiHEN",
+      "IZ2S + KaiHEN (DualBoot)"
+    ],
+    "selection": "SD package to copy, as in Panel before installation; never presented as detected console state",
+    "controls": "digits 1/2/3 and physical arrows, full-row highlight, confirmation cleared on selection, frozen while busy; T in every phase",
+    "installation": "all choices call the original common-save installer without mode arguments",
+    "panelEvidence": [
+      "panel/http.cjs: configured SD archive writes boot-mode.txt",
+      "panel/boot-modes.cjs: online mode change uses FTP",
+      "engines/iz2sciv-core/tools/persist-install.mjs: one unmodified bootstrap and installFromTemplate()"
+    ],
+    "preview": "esp32/reports/ui-preview/cardputer-ui.png"
+  },
+  "sourceCommit": "58fd684",
+  "screenshots": {
+    "directory": "IZ2S-ESP32-0.5.0-Cardputer-ADV-TCP-Screenshots",
+    "kind": "host rendering using actual firmware UI code",
+    "physicalCapture": false,
+    "files": 10,
+    "archive": {
+      "file": "IZ2S-ESP32-0.5.0-Cardputer-ADV-TCP-Screenshots.zip",
+      "bytes": 28747,
+      "sha256": "6ec62ab9291ba6ba812920b82310cc6bdb886a8cc1345bd02a0a3926d7e1df80"
+    }
+  },
+  "repositoryCleanup": {
+    "date": "2026-12-07",
+    "repository": "ADV-fast",
+    "basedOnCommit": "385e1d2",
+    "scope": "Cardputer ADV firmware, build and update tools, tests, original loader dependencies and licenses",
+    "originalProjectModified": false,
+    "firmwareAndSaveSourceBytesChanged": false,
+    "externalSdKit": "Verified stock IZ2S 0.5.0 kit via --install-kit; extracted SD files via IZ2S_SD_ROOT",
+    "checks": {
+      "hostCheck": "passed",
+      "pythonTests": 22,
+      "bundleTests": 4,
+      "originalLoaderTests": 7,
+      "coreTestEntrypoints": 4,
+      "uiInstallerStorageAsanUbsan": "passed",
+      "externalKitInvalidInputs": "missing, extra, symlinked and changed inputs rejected",
+      "payloadMatchesPreviousBuildByteForByte": true,
+      "allFiveInputKitFilesCopiedByteForByte": true,
+      "firmwareBuild": "Previously built ESP-IDF v6.1 application reused; unchanged firmware source/image binding verified",
+      "packageCheck": "passed; no device opened",
+      "firmwareBytes": 738640,
+      "firmwareSha256": "49df9140076c24ecde3669a5d04c9f62a1f62ebfe3e8b4de2a0e24dffd7a7a6b",
+      "payloadSha256": "c04e59dd21ec52eaeb2145d6f002665a650404c6315ad600dc77909c65ae2c6b",
+      "externalRuntimeInputs": "Identical metadata; missing configuration, unknown paths and damaged data rejected"
+    },
+    "deviceFlashed": false,
+    "newHardwareAcceptance": false,
+    "historicalResults": "Hardware results above refer to the 2026-12-05 build. Older variants remain in Git history.",
+    "trackedFilesBefore": 3794,
+    "trackedFilesAfter": 226,
+    "trackedBytesBefore": 302652368,
+    "furtherCleanup": {
+      "basedOnCommit": "6986302",
+      "trackedFilesBefore": 278,
+      "trackedBytesBefore": 50947159,
+      "removed": "Duplicate stock SD binaries and associated license copies; unused wrap-probe.mjs; generated dependency/build caches",
+      "runtimeChecksPreserved": true,
+      "payloadByteIdentical": true,
+      "deviceFlashed": false
+    }
+  }
+}

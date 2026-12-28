@@ -1,0 +1,116 @@
+{
+  "format": "iz2s.esp32.validation.v1",
+  "validatedDate": "2026-12-13",
+  "release": "0.6.0-OriginalLoader-TCP",
+  "board": "M5Stack Cardputer ADV",
+  "toolchain": "ESP-IDF v6.1",
+  "status": "Built and written to the existing IZ2S-CIV7 application slot. The 0.6.0 payload was already present and was preserved. Full 8 MiB readback matched expected-after.bin before reset. Switch installation and Load Game were not repeated for this build.",
+  "baseline": "iz2s-0.6.0-stock-kaihen-20261208.1-console2",
+  "firmware": {
+    "file": "firmware.bin",
+    "role": "application",
+    "bytes": 743472,
+    "sha256": "153894a48d9f325042b0e0fa9d75df973d34ed80d1d3147a65a4de20891e5b8e",
+    "appSlotBytes": 851968,
+    "appSlotFreeBytes": 108496
+  },
+  "payload": {
+    "file": "payload.bin",
+    "role": "payload",
+    "bytes": 2097152,
+    "sha256": "2ab00cf6538df6fee1a62a3e13e2e1b8ef66149ee5499d1e4f3607f6229e74ae"
+  },
+  "originalArtifacts": {
+    "format": "iz2s.original-060.v1",
+    "baselineCommit": "iz2s-0.6.0-stock-kaihen-20261208.1-console2",
+    "loaderSourceSha256": "0bf0f313876f57fdecce5515cd4247083f6fe4e7cf633d112077a1157de608bd",
+    "codecSourceSha256": "3e215e42c8708ba0c32b8b7512a8532c10a9dd57fa70c2044c4c7a74e538100d",
+    "standalone": {
+      "bytes": 513300,
+      "sha256": "28719d9870ab65186974e4bb6ed54cc052829cec3e028a4fd1b1f2c981140238"
+    },
+    "stage": {
+      "bytes": 191008,
+      "sha256": "1e6044d54c67a5763d00c26c9d300e7903d183fe38b3f2caa012a38aa77cb347"
+    },
+    "installer": {
+      "bytes": 213405,
+      "sha256": "fdd701155b3118deef07e032c11d6a94852e2295299d9c98a829db5dc93f1fda"
+    },
+    "template": {
+      "bytes": 1159730,
+      "sha256": "32fa8a0d6dd0a480d8e541e63ea44c4619bc6f7be4282cfc3cb6a4f6d305dfae"
+    },
+    "save": {
+      "bytes": 1541951,
+      "sha256": "7cb1e20933c8ed1202011b02ad246cd88a6a2e7822b706de87fbb5d5a1e22db9"
+    }
+  },
+  "flash": {
+    "method": "existing-partitions app/payload update plan",
+    "device": {
+      "chip": "ESP32-S3 revision 0.2",
+      "flashBytes": 8388608,
+      "mac": "80:45:6b:76:ee:8c"
+    },
+    "beforeSha256": "a003be5f74e7e92764ab977b46ebd58e34647a00124fa47c574418030ea92404",
+    "afterSha256": "281b7b6a6f6bf501adbb9019c707b23bd43e9c0e4280ee19fa30040a2962d5de",
+    "beforeMatchedFreshDump": true,
+    "writes": [
+      {
+        "file": "application-slot.bin",
+        "offset": 5308416,
+        "bytes": 851968,
+        "sha256": "d20b8b07a3405bb87a8655088f30be6d2f8b0081f026e267bff17ea857ec6310"
+      }
+    ],
+    "readbackMatchedExpectedAfter": true,
+    "resetAfterVerification": true,
+    "partitionTableChanged": false,
+    "otaDataChanged": false,
+    "keysChanged": false,
+    "preserved": [
+      "bootloader",
+      "partition table",
+      "M5Launcher",
+      "NVS",
+      "OTA selection",
+      "YaOS",
+      "WiFi Audit and its data",
+      "keys",
+      "all other partitions"
+    ],
+    "payloadAlreadyMatched": true,
+    "payloadWritten": false
+  },
+  "artifacts": {
+    "advPackageZip": {
+      "file": "dist/IZ2S-ESP32-0.6.0-Cardputer-ADV-TCP.zip",
+      "bytes": 94240848,
+      "sha256": "929cef28f9044fefb2d17b347e3cec0e457d161a6d6183c37691deeb76f8dd2d"
+    },
+    "switchSdZip": {
+      "file": "dist/IZ2S-0.6.0-OriginalLoader-TCP-DualBoot-Switch-SD.zip",
+      "bytes": 92447537,
+      "sha256": "88b4dfc527d5f74d7383d8d6a017bf5b38eb9951c4e67321f22f9ac75bfc5694"
+    }
+  },
+  "parityReport": "esp32/reports/tcp-loader-parity.json",
+  "previews": "esp32/reports/ui-preview/adv-midnight-menu.png and adv-midnight-done.png",
+  "checks": {
+    "hostCheck": "passed",
+    "pythonTests": 22,
+    "bundleTests": 4,
+    "originalLoaderTests": 7,
+    "engineCheck": "passed",
+    "uiInstallerStorageAsanUbsan": "passed",
+    "firmwareBuild": "passed with ESP-IDF 6.1",
+    "packageCheck": "passed; no device opened by flash.py",
+    "payloadOriginalBaseline": "passed: all five original 0.6.0 artifacts plus payload contents"
+  },
+  "switchInstallation": {
+    "consoleInstalled": false,
+    "consoleLaunchVerified": false,
+    "pending": "Install the 0.6.0 DualBoot save through the ADV WIRELESS lobby and verify Load Game on Switch."
+  }
+}

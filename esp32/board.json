@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "cardputer-adv",
+  "chip": "esp32s3",
+  "flashBytes": 8388608,
+  "flashMode": "dio",
+  "flashFrequency": "80m",
+  "partitions": [
+    {
+      "name": "nvs",
+      "type": "data",
+      "subtype": "nvs",
+      "offset": 36864,
+      "size": 24576
+    },
+    {
+      "name": "phy_init",
+      "type": "data",
+      "subtype": "phy",
+      "offset": 61440,
+      "size": 4096
+    },
+    {
+      "name": "factory",
+      "type": "app",
+      "subtype": "factory",
+      "offset": 65536,
+      "size": 2097152
+    },
+    {
+      "name": "iz2s_payload",
+      "type": "data",
+      "subtype": "0x40",
+      "offset": 2162688,
+      "size": 2097152
+    },
+    {
+      "name": "iz2s_keys",
+      "type": "data",
+      "subtype": "0x40",
+      "offset": 4259840,
+      "size": 4096
+    }
+  ],
+  "blobRegions": {
+    "template": {
+      "offset": 0,
+      "size": 1572864
+    },
+    "installer": {
+      "offset": 1572864,
+      "size": 524224
+    }
+  },
+  "deployment": "preserve-existing-M5Launcher; generated partition table is build-only",
+  "payloadFooter": {
+    "offset": 2097088,
+    "size": 64,
+    "magic": "IZ2SPAY1",
+    "version": 1
+  }
+}

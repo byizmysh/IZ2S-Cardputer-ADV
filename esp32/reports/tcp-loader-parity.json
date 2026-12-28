@@ -1,0 +1,57 @@
+{
+  "baselineCommit": "iz2s-0.7.0-stock-kaihen-20261219.1-console2",
+  "originalLoaderSha256": "0bf0f313876f57fdecce5515cd4247083f6fe4e7cf633d112077a1157de608bd",
+  "adaptedLoaderSha256": "910923e6a5ebf38099715c17b25733350c7248f1d0f27c1006a4e887f12c7ec7",
+  "networkOnlyChanges": {
+    "function": "remote_js_loader",
+    "suppressedResetStatements": 2,
+    "ordinaryIpQueriesReplacedByLobbyLabel": 2,
+    "consolePresentation": "unchanged IZ2S 0.7.0 INITIAL BOOT console frame and IZCIV banner"
+  },
+  "allOtherSourceBytesIdentical": true,
+  "stockTcpListenerUnchanged": true,
+  "chatFragments": 24,
+  "compressorSha256": "3e215e42c8708ba0c32b8b7512a8532c10a9dd57fa70c2044c4c7a74e538100d",
+  "pcInstallerSourceSha256": "b0f83872512ce0a3fcf54e8f4ccf9a22b1486775167a4dddde724170971096cd",
+  "wireProgramsForFixedTestToken": [
+    {
+      "index": 0,
+      "bytes": 214002,
+      "sha256": "2c8633079520ea669de2c461a994d455a7e59d773bbb70e29fa9514399047538",
+      "timeoutMs": 60000
+    },
+    {
+      "index": 1,
+      "bytes": 400113,
+      "sha256": "7590e326998876120d8f0d57b2e348af91687618e75d3eecc955a3d699145fa7",
+      "timeoutMs": 60000
+    },
+    {
+      "index": 2,
+      "bytes": 400118,
+      "sha256": "6c04c82633e26c2e23c61b7f7a2d481ecb903c54d3d9237c46d9f27638f656b2",
+      "timeoutMs": 60000
+    },
+    {
+      "index": 3,
+      "bytes": 400118,
+      "sha256": "4e5405b5b79224a853d7dd86f55ec574230fb3727506682541e24664d80303ad",
+      "timeoutMs": 60000
+    },
+    {
+      "index": 4,
+      "bytes": 346427,
+      "sha256": "685c3d33c59e3e65a1acfddebf61be17f9b02a416bf6cb04f415eefc62f55c51",
+      "timeoutMs": 60000
+    },
+    {
+      "index": 5,
+      "bytes": 299,
+      "sha256": "315af25f58ca5c1442c4281e7bc370b4cc8debc5fdfc0550ce81acc8e3bd70ca",
+      "timeoutMs": 300000
+    }
+  ],
+  "finalSaveSha256": "ff00a5ba45528bb20c7a5dd2a1875aa58a9c567c09128256b78507a65264d2d1",
+  "test": "node esp32/tests/original-loader.test.mjs",
+  "limitation": "Host simulation verifies exact program bytes and original savedata logic; native Switch execution and RF TCP transfer require owner acceptance."
+}

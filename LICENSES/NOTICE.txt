@@ -1,0 +1,37 @@
+IZ2S ADV 0.7.0 license notices
+==============================
+
+Original IZ2S ADV code
+----------------------
+The project's independently authored code is licensed under the GNU General
+Public License, version 2 or any later version (GPL-2.0-or-later). See LICENSE,
+COPYRIGHT, and LICENSE-SCOPE.md. Individual source files and third-party
+components retain their applicable licenses and copyright notices.
+
+Desktop installer
+-----------------
+- esptool-js 0.5.6 (Espressif), Apache-2.0. See esptool-js-Apache-2.0.txt.
+- pako 2.1.0, MIT and Zlib. See pako-MIT.txt and pako-Zlib.txt.
+- atob-lite 2.0.0, MIT. See atob-lite-MIT.txt.
+- tslib 2.4.1 (Microsoft), 0BSD. See tslib-0BSD.txt.
+- Go standard library and runtime, BSD-3-Clause. See Go-BSD-3-Clause.txt
+  and Go-PATENTS.txt.
+
+Embedded Cardputer ADV firmware and payload
+------------------------------------------
+- ESP-IDF, Apache-2.0. See ESP-IDF-Apache-2.0.txt.
+- CivSwitchLDN and Kinnay's LDN code, GPL version 3. See GPL-3.0.txt and
+  the firmware notices for the applicable terms.
+- The pokeldn-derived Wi-Fi component, AGPL version 3. See AGPL-3.0.txt.
+- CivSwitch (Gezine), CivSwitchFS (ItsNerisma), and MIT-licensed parts of
+  Civ-Autoloader (SeanHeuc). See the individual MIT texts and notices.
+
+IZ2S-ESP32-NOTICES.md, Civ-Autoloader-NOTICES.md, and THIRD_PARTY.json
+record upstream attributions and paths in the respective source trees.
+The separate Switch SD kit carries its own license notices.
+
+Redistribution
+--------------
+When redistributing covered binaries, provide the corresponding source
+for the exact distributed version using a method allowed by the applicable
+licenses. The license texts in this directory accompany the binaries.
