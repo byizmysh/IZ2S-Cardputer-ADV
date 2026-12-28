@@ -7,6 +7,23 @@
 > [!WARNING]
 > The desktop installer always performs a full install. Depending on the partition layout, it may erase **all data on your Cardputer**. Back up your Cardputer and the console’s microSD card before you start.
 
+<p align="center">
+  ☕ <strong>If you like my work, you can buy me a coffee.</strong> Thank you for your support!
+</p>
+
+<p align="center">
+  <img src=".github/support.png" width="740" alt="Donation QR codes for USDT (TRC-20), DOGE, ETH and BTC">
+</p>
+
+<p align="center">
+  <strong>USDT TRC-20:</strong> <code>TXsLnDZqmFHopHpwuuboubTQwfdQDmEyQt</code><br>
+  <strong>DOGE:</strong> <code>D7fGmiXNNKNYi9J3aV3tyAfzk78Dz9zGbd</code><br>
+  <strong>ETH:</strong> <code>0xaFE5B930ED9C233aBaEeFD7F08b5eD95041D6033</code><br>
+  <strong>BTC:</strong> <code>bc1qyrudksxgh7r6va5r26ee9gnpqlemmz06peeq84</code>
+</p>
+
+---
+
 ## Downloads
 
 Download **two separate ZIP files**. Choose the [Switch 2 microSD package](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.7.0/iz2sciv-core-sd.zip) and one installer for your computer.
