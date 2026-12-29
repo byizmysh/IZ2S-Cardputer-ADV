@@ -30,12 +30,12 @@ Download **two separate ZIP files**. Choose the [Switch 2 microSD package](https
 
 | Operating system | Download | Size |
 | --- | --- | ---: |
-| Windows x64 | [`IZ2S-ADV-Loader-Windows-x64.zip`](https://github.com/byizmysh/IZ2S-Cardpuder-ADV/releases/download/v0.7.0/IZ2S-ADV-Loader-Windows-x64.zip) | 4.62 MB |
-| macOS (Intel and Apple Silicon) | [`IZ2S-ADV-Loader-macOS.zip`](https://github.com/byizmysh/IZ2S-Cardpuder-ADV/releases/download/v0.7.0/IZ2S-ADV-Loader-macOS.zip) | 8.9 MB |
-| Linux x64 | [`IZ2S-ADV-Loader-Linux-x64.zip`](https://github.com/byizmysh/IZ2S-Cardpuder-ADV/releases/download/v0.7.0/IZ2S-ADV-Loader-Linux-x64.zip) | 4.55 MB |
-| Linux ARM64 | [`IZ2S-ADV-Loader-Linux-arm64.zip`](https://github.com/byizmysh/IZ2S-Cardpuder-ADV/releases/download/v0.7.0/IZ2S-ADV-Loader-Linux-arm64.zip) | 4.27 MB |
+| Windows x64 | [`IZ2S-ADV-Loader-Windows-x64.zip`](https://github.com/byizmysh/IZ2S-Cardputer-ADV/releases/download/v0.7.0/IZ2S-ADV-Loader-Windows-x64.zip) | 4.62 MB |
+| macOS (Intel and Apple Silicon) | [`IZ2S-ADV-Loader-macOS.zip`](https://github.com/byizmysh/IZ2S-Cardputer-ADV/releases/download/v0.7.0/IZ2S-ADV-Loader-macOS.zip) | 8.9 MB |
+| Linux x64 | [`IZ2S-ADV-Loader-Linux-x64.zip`](https://github.com/byizmysh/IZ2S-Cardputer-ADV/releases/download/v0.7.0/IZ2S-ADV-Loader-Linux-x64.zip) | 4.55 MB |
+| Linux ARM64 | [`IZ2S-ADV-Loader-Linux-arm64.zip`](https://github.com/byizmysh/IZ2S-Cardputer-ADV/releases/download/v0.7.0/IZ2S-ADV-Loader-Linux-arm64.zip) | 4.27 MB |
 
-**SHA-256 checksums** · [Switch 2 microSD package](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.7.0/SHA256SUMS.txt) · [Desktop installers](https://github.com/byizmysh/IZ2S-Cardpuder-ADV/releases/download/v0.7.0/SHA256SUMS.txt)
+**SHA-256 checksums** · [Switch 2 microSD package](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.7.0/SHA256SUMS.txt) · [Desktop installers](https://github.com/byizmysh/IZ2S-Cardputer-ADV/releases/download/v0.7.0/SHA256SUMS.txt)
 
 ### Requirements
 
@@ -187,7 +187,7 @@ The installer uses a 64 KiB Web Serial buffer, limits `readFlash` to four in-fli
 <details>
 <summary>Build from source</summary>
 
-You need [Node.js](https://github.com/nodejs/node) 20.20+, [Python](https://github.com/python/cpython) 3, [ESP-IDF](https://github.com/espressif/esp-idf) 6.1, [Go](https://github.com/golang/go) 1.22+, and a verified IZ2S 0.7.0 install kit. Run these commands from the [repository](https://github.com/byizmysh/IZ2S-Cardpuder-ADV) root. Replace the `/path/to/…` placeholders with your local paths.
+You need [Node.js](https://github.com/nodejs/node) 20.20+, [Python](https://github.com/python/cpython) 3, [ESP-IDF](https://github.com/espressif/esp-idf) 6.1, [Go](https://github.com/golang/go) 1.22+, and a verified IZ2S 0.7.0 install kit. Run these commands from the [repository](https://github.com/byizmysh/IZ2S-Cardputer-ADV) root. Replace the `/path/to/…` placeholders with your local paths.
 
 **Build the firmware and verify the package**
 
@@ -257,7 +257,7 @@ The plan covers only changed application and payload ranges. After writing, read
 
 ## Authors, upstream work and licenses
 
-**IZMYSH ([@byizmysh](https://github.com/byizmysh))** develops [IZ2S ADV](https://github.com/byizmysh/IZ2S-Cardpuder-ADV) and maintains its integration with [IZ2S Platform](https://github.com/byizmysh/IZ2S-Platform) for the M5Stack Cardputer ADV.
+**IZMYSH ([@byizmysh](https://github.com/byizmysh))** develops [IZ2S ADV](https://github.com/byizmysh/IZ2S-Cardputer-ADV) and maintains its integration with [IZ2S Platform](https://github.com/byizmysh/IZ2S-Platform) for the M5Stack Cardputer ADV.
 
 - **Gezine** wrote the original remote JavaScript loader, codec, and persistent installer in [CivSwitch](https://github.com/Gezine/CivSwitch) (MIT). **ItsNerisma (Nerisma)** developed [CivSwitchFS](https://github.com/ItsNerisma/CivSwitchFS) for filesystem access.
 - **Kinnay (Yannik Marchand)** wrote the [LDN library](https://github.com/Kinnay/LDN) for local wireless communication (GPL-3.0).
