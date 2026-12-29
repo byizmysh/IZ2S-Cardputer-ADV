@@ -80,9 +80,9 @@ Do not leave the ZIP on the card or put its contents inside an extra folder. The
 
 Extract the [archive for your operating system](#downloads).
 
-**Windows** — run `IZ2S-ADV-Loader.exe`.
+**Windows** - run `IZ2S-ADV-Loader.exe`.
 
-**Linux and macOS** — open a terminal in the extracted folder and run the following commands.
+**Linux and macOS** - open a terminal in the extracted folder and run the following commands.
 
 ```sh
 chmod +x ./iz2s-adv-loader
