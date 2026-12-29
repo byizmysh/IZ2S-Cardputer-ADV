@@ -1,4 +1,4 @@
-# IZ2S ADV 0.7.0 for M5Stack Cardputer ADV
+# IZ2S ADV 0.7.1 for M5Stack Cardputer ADV
 
 [Downloads](#downloads) · [Installation](#installation) · [Updates](#updating-through-launcher) · [Troubleshooting](#troubleshooting) · [For developers](#for-developers) · [Authors](#authors-upstream-work-and-licenses)
 
@@ -30,12 +30,12 @@ Download **two separate ZIP files**. Choose the [Switch 2 microSD package](https
 
 | Operating system | Download | Size |
 | --- | --- | ---: |
-| Windows x64 | [`IZ2S-ADV-Loader-Windows-x64.zip`](https://github.com/byizmysh/IZ2S-Cardputer-ADV/releases/download/v0.7.0/IZ2S-ADV-Loader-Windows-x64.zip) | 4.62 MB |
-| macOS (Intel and Apple Silicon) | [`IZ2S-ADV-Loader-macOS.zip`](https://github.com/byizmysh/IZ2S-Cardputer-ADV/releases/download/v0.7.0/IZ2S-ADV-Loader-macOS.zip) | 8.9 MB |
-| Linux x64 | [`IZ2S-ADV-Loader-Linux-x64.zip`](https://github.com/byizmysh/IZ2S-Cardputer-ADV/releases/download/v0.7.0/IZ2S-ADV-Loader-Linux-x64.zip) | 4.55 MB |
-| Linux ARM64 | [`IZ2S-ADV-Loader-Linux-arm64.zip`](https://github.com/byizmysh/IZ2S-Cardputer-ADV/releases/download/v0.7.0/IZ2S-ADV-Loader-Linux-arm64.zip) | 4.27 MB |
+| Windows x64 | [`IZ2S-ADV-Loader-Windows-x64.zip`](https://github.com/byizmysh/IZ2S-Cardputer-ADV/releases/download/v0.7.1/IZ2S-ADV-Loader-Windows-x64.zip) | 4.62 MB |
+| macOS (Intel and Apple Silicon) | [`IZ2S-ADV-Loader-macOS.zip`](https://github.com/byizmysh/IZ2S-Cardputer-ADV/releases/download/v0.7.1/IZ2S-ADV-Loader-macOS.zip) | 8.9 MB |
+| Linux x64 | [`IZ2S-ADV-Loader-Linux-x64.zip`](https://github.com/byizmysh/IZ2S-Cardputer-ADV/releases/download/v0.7.1/IZ2S-ADV-Loader-Linux-x64.zip) | 4.55 MB |
+| Linux ARM64 | [`IZ2S-ADV-Loader-Linux-arm64.zip`](https://github.com/byizmysh/IZ2S-Cardputer-ADV/releases/download/v0.7.1/IZ2S-ADV-Loader-Linux-arm64.zip) | 4.27 MB |
 
-**SHA-256 checksums** · [Switch 2 microSD package](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.7.0/SHA256SUMS.txt) · [Desktop installers](https://github.com/byizmysh/IZ2S-Cardputer-ADV/releases/download/v0.7.0/SHA256SUMS.txt)
+**SHA-256 checksums** · [Switch 2 microSD package](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.7.0/SHA256SUMS.txt) · [Desktop installers](https://github.com/byizmysh/IZ2S-Cardputer-ADV/releases/download/v0.7.1/SHA256SUMS.txt)
 
 ### Requirements
 
@@ -152,7 +152,7 @@ If the installer detects a nonstandard M5Launcher layout, it stops without overw
 
 After the first full desktop install, you can update **just the application** through [bmorcelli/Launcher](https://github.com/bmorcelli/Launcher). This method keeps the existing partition layout and does not write keys.
 
-1. Extract `IZ2S-ADV-0.7.0.bin` from `dist/launcher/IZ2S-ADV-0.7.0-Launcher.zip`. This archive is a local build artifact and is not tracked by Git.
+1. Extract `IZ2S-ADV-0.7.1.bin` from `dist/launcher/IZ2S-ADV-0.7.1-Launcher.zip`. This archive is a local build artifact and is not tracked by Git.
 2. Copy the BIN file to the **Cardputer’s own microSD card**.
 3. On the Cardputer, choose **Launcher → SD → Install** and select the BIN file.
 
@@ -161,9 +161,9 @@ After the first full desktop install, you can update **just the application** th
 <details>
 <summary>Compatibility and file validation</summary>
 
-The DualBoot save supports [IZ2S 0.7.0](https://github.com/byizmysh/IZ2S-Platform/releases/tag/v0.7.0) and [KaiHEN 20261219.1](https://github.com/SeanHeuc/kaihen/releases/tag/20261219.1).
+The DualBoot save supports [IZ2S 0.7.0](https://github.com/byizmysh/IZ2S-Platform/releases/tag/v0.7.0) with [KaiHEN 20261219.1](https://github.com/SeanHeuc/kaihen/releases/tag/20261219.1) and compatible KaiHEN rebuilds such as KaiHEN 1.0.0.
 
-The save checks the structure of `/kaihen/bin/bootstrap.bin` or `/kaihen/bootstrap.bin`. Compatible bootstrap builds can vary in size and SHA-256 hash. The checks for `ro/main` and `core/main` require matching SHA-256 hashes. The check for `game/main` uses the file header.
+The save checks `/kaihen/bin/bootstrap.bin` or legacy `/kaihen/bootstrap.bin` structurally. `ro/main` and `core/main` are validated as NSO images without pinning one fixed size or SHA-256, and `game/main` uses its file header. Compatible KaiHEN rebuilds therefore do not require a new launch save.
 
 </details>
 

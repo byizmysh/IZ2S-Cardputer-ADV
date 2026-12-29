@@ -895,7 +895,7 @@ void iz2s_transport_run(void *argument) {
     close_session();
     iz2s_installer_set_ready(ldn_keys_ready());
     iz2s_installer_publish(ldn_keys_ready() ? IZ2S_INSTALL_IDLE : IZ2S_INSTALL_FAILED,
-        0, ldn_keys_ready() ? "Original IZ2S 0.7.0.\nEnter to install the common DualBoot save." :
+        0, ldn_keys_ready() ? "Original IZ2S 0.7.1.\nEnter to install the common DualBoot save." :
         (iz2s_storage_error()[0] ? iz2s_storage_error() : "IZ2S keys missing or invalid"));
     for (;;) {
         while (!iz2s_installer_take_request()) vTaskDelay(pdMS_TO_TICKS(20));

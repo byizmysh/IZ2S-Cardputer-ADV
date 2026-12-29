@@ -1,8 +1,8 @@
 {
   "name": "iz2s-cardputer-adv",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
-  "description": "IZ2S 0.7.0 loader firmware for M5Stack Cardputer ADV",
+  "description": "IZ2S ADV 0.7.1 loader firmware for M5Stack Cardputer ADV",
   "engines": {
     "node": ">=20.20"
   },

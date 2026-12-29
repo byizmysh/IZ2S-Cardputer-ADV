@@ -1,4 +1,4 @@
-# IZ2S 0.7.0 for M5Stack Cardputer ADV
+# IZ2S ADV 0.7.1 for M5Stack Cardputer ADV
 
 The current variant is OriginalLoader TCP. Transfer uses the existing
 WIRELESS/LDN connection. The common DualBoot save and subsequent Load Game
@@ -7,14 +7,15 @@ match IZ2S 0.7.0, reference
 The ADV microSD card is not used. The Switch SD card is compatible with the
 stock Panel 0.7.0.
 
-In 0.7.0 the kaiHEN bootstrap on the SD card is validated structurally, without
+The kaiHEN bootstrap on the SD card is validated structurally, without
 comparing a fixed size and SHA-256: `/kaihen/bin/bootstrap.bin` and the legacy
-`/kaihen/bootstrap.bin` are accepted. Compatible bootstrap rebuilds do not
-require a new save; `ro/main` and `core/main` are still checked by SHA-256, and
-`game/main` by its header.
+`/kaihen/bootstrap.bin` are accepted. Since ADV 0.7.1, `ro/main` and `core/main`
+are also validated as NSO images instead of by fixed size and SHA-256, while
+`game/main` uses its header. Compatible KaiHEN rebuilds, including KaiHEN
+1.0.0, do not require a new save.
 
 Hardware results from 5 December 2026 apply to the 0.5.0 build and do not
-confirm the new 0.7.0 build. The 0.7.0 build needs a separate check on the
+confirm the 0.7.0 or 0.7.1 build. The 0.7.1 build needs a separate check on the
 device and Switch.
 
 ## Controls
@@ -63,9 +64,9 @@ Extract `iz2sciv-core-sd.zip` from this kit into a separate PC directory and
 pass its root through `IZ2S_SD_ROOT`. The generator reads four stock files from
 it (`bootstrap.bin` under `kaihen/bin/`, `ro/main`, `core/main`, `game/main`).
 The build input is checked by SHA-256 and format against the 0.7.0 manifest;
-on the console the bootstrap is additionally accepted structurally, including
-through the legacy `/kaihen/bootstrap.bin` path. The Switch runtime binaries
-themselves are not part of the ADV repository.
+on the console the bootstrap, `ro/main` and `core/main` are validated
+structurally, including the legacy `/kaihen/bootstrap.bin` path. The Switch
+runtime binaries themselves are not part of the ADV repository.
 
 Example from the repository root, using new output directories:
 

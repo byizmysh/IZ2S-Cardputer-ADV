@@ -109,7 +109,7 @@ def validate_release(directory):
         raise ValueError('Unexpected package metadata; fixed flash offsets are forbidden')
     if (manifest['format'] != 'iz2s.esp32.package.v2' or manifest['board'] != 'cardputer-adv'
             or manifest['chip'] != 'esp32s3' or manifest['flashBytes'] != 0x800000
-            or manifest['version'] != '0.7.0-OriginalLoader'
+            or manifest['version'] != '0.7.1-OriginalLoader'
             or manifest['deployment'] != 'preserve-existing-M5Launcher'
             or manifest['requiresDeviceSpecificPlan'] is not True
             or manifest['cardputerSdRequired'] is not False or manifest['keysIncluded'] is not False

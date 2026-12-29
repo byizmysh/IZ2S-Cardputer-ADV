@@ -70,7 +70,7 @@ and final write/verify; it does not measure subsequent Load Game.
 
 ## Persistence and checks
 
-The installed save is byte-identical to IZ2S 0.7.0: no Cardputer ID/mode
+The installed save uses the IZ2S 0.7.0 format with the patched loader validation: no Cardputer ID/mode
 patch, extra KaiHEN sweep, UDP receiver or custom Load Game ending. The
 startup mode and HEN14 loader receipts live on Switch SD. `original-070.json`
 is checked when preparing and packaging, including the actual payload contents

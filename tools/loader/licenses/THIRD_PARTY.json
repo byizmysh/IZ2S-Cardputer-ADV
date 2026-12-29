@@ -1,6 +1,6 @@
 {
   "project": "ADV-fast",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "target": "M5Stack Cardputer ADV / ESP32-S3",
   "projectLicense": {
     "spdx": "GPL-2.0-or-later",
@@ -28,5 +28,5 @@
       "pako (MIT/Zlib)"
     ]
   },
-  "launcherArchive": "dist/launcher/IZ2S-ADV-0.7.0-Launcher.zip"
+  "launcherArchive": "dist/launcher/IZ2S-ADV-0.7.1-Launcher.zip"
 }

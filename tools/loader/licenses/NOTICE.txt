@@ -1,4 +1,4 @@
-IZ2S ADV 0.7.0 license notices
+IZ2S ADV 0.7.1 license notices
 ==============================
 
 Original IZ2S ADV code

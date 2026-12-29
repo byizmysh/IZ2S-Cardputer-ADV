@@ -59,11 +59,11 @@ def package(build, bundle, output):
                      'baselineCommit', 'bootRevision', 'layoutSha256', 'blobs', 'storage',
                      'compatibility', 'sdKit', 'keysIncluded', 'hardwareValidated'}
     if (set(manifest) != bundle_fields or manifest.get('format') != 'iz2s.esp32.bundle.v2'
-            or manifest.get('board') != board['id'] or manifest.get('version') != '0.7.0'
+            or manifest.get('board') != board['id'] or manifest.get('version') != '0.7.1'
             or manifest.get('keysIncluded') is not False or manifest.get('cardputerSdRequired') is not False
             or manifest.get('storageFormat') != 'iz2s.flash-payload.v1'
             or manifest.get('compatibility') != 'switch-sd/compatibility.json'):
-        raise ValueError('Not a key-free IZ2S 0.7.0 compact flash bundle')
+        raise ValueError('Not a key-free IZ2S ADV 0.7.1 compact flash bundle')
     if manifest['layoutSha256'] != sha((ESP32 / 'board.json').read_bytes()):
         raise ValueError('Bundle was built for a different payload layout')
     storage = regular_bytes(bundle / 'storage.bin')
@@ -97,7 +97,7 @@ def package(build, bundle, output):
     for source, name in license_sources:
         contents['licenses/' + name] = regular_bytes(source)
     release = {'format': 'iz2s.esp32.package.v2', 'board': board['id'], 'chip': board['chip'],
-               'flashBytes': board['flashBytes'], 'version': '0.7.0-OriginalLoader',
+               'flashBytes': board['flashBytes'], 'version': '0.7.1-OriginalLoader',
                'deployment': 'preserve-existing-M5Launcher', 'requiresDeviceSpecificPlan': True,
                'cardputerSdRequired': False, 'keysIncluded': False, 'hardwareValidated': False,
                'bootRevision': manifest['bootRevision'], 'requirements': REQUIREMENTS,

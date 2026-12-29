@@ -1,0 +1,111 @@
+{
+  "format": "iz2s.esp32.validation.v1",
+  "validatedDate": "2026-12-30",
+  "release": "0.7.1-OriginalLoader-TCP",
+  "board": "M5Stack Cardputer ADV",
+  "toolchain": "ESP-IDF v6.1",
+  "status": "Built and packaged locally. Not flashed to or tested on a Cardputer ADV or Switch in this run.",
+  "baseline": "iz2s-0.7.0-stock-kaihen-20261219.1-console2",
+  "firmware": {
+    "file": "firmware.bin",
+    "role": "application",
+    "bytes": 743456,
+    "sha256": "a60fad4af85e833a81d451fc00f8301b97de537380df31031e5cf0607f546013"
+  },
+  "payload": {
+    "file": "payload.bin",
+    "role": "payload",
+    "bytes": 2097152,
+    "sha256": "8ebf7c2ad95a8a6b154bd42f05abceb6fd20f3f298602e78cf05c91308048823"
+  },
+  "originalArtifacts": {
+    "format": "iz2s.original-070.v1",
+    "baselineCommit": "iz2s-0.7.0-stock-kaihen-20261219.1-console2",
+    "loaderSourceSha256": "0bf0f313876f57fdecce5515cd4247083f6fe4e7cf633d112077a1157de608bd",
+    "codecSourceSha256": "3e215e42c8708ba0c32b8b7512a8532c10a9dd57fa70c2044c4c7a74e538100d",
+    "standalone": {
+      "bytes": 513493,
+      "sha256": "746a7caa7aea545969b15df0930b8a40ca8245d7b66024f9ed6ebce7a8463ff0"
+    },
+    "stage": {
+      "bytes": 190016,
+      "sha256": "9405ec4609a95ebcc9442d1fa70d098740584e6ca5e621b8c26c1ff9389c6e01"
+    },
+    "installer": {
+      "bytes": 212413,
+      "sha256": "731f3d8fbf11c34b6e27c32bf8f71439279c5de731f948f55bff52c51a058350"
+    },
+    "template": {
+      "bytes": 1159730,
+      "sha256": "32fa8a0d6dd0a480d8e541e63ea44c4619bc6f7be4282cfc3cb6a4f6d305dfae"
+    },
+    "save": {
+      "bytes": 1539967,
+      "sha256": "51578dfba12d288481df48a50998e21c2a8f0bedceb19f6090744ef333e38be1"
+    }
+  },
+  "artifacts": {
+    "advPackageZip": {
+      "file": "dist/IZ2S-ESP32-0.7.1-Cardputer-ADV-TCP.zip",
+      "bytes": 93103751,
+      "sha256": "46b1ca3110cd0b4843b274d3bd45075d2471f9ce760968b82699e02d31dcd1ea"
+    },
+    "switchSdZip": {
+      "file": "dist/IZ2S-0.7.1-OriginalLoader-TCP-DualBoot-Switch-SD.zip",
+      "bytes": 91337837,
+      "sha256": "577a47472ce91c2438e45351c0f2d653a0b995e0a10547b1b2dba2665c84f6c6"
+    },
+    "launcherZip": {
+      "file": "dist/launcher/IZ2S-ADV-0.7.1-Launcher.zip",
+      "bytes": 498293,
+      "sha256": "32f87cade2e41e07ab192e6f467152189c8dbc438e7eeb88c4dd69a6ceba7846"
+    },
+    "loaders": {
+      "IZ2S-ADV-Loader-Linux-x64.zip": {
+        "bytes": 4771101,
+        "sha256": "84874490760106aac27778d4d1d317cfc4630a2e67d66905e0215b6aa1a76a2a"
+      },
+      "IZ2S-ADV-Loader-Linux-arm64.zip": {
+        "bytes": 4473810,
+        "sha256": "d600060f2bbec28e47401a0b4f39a6865a1d2fe2a0a04daff40bf6a6bfd96cc2"
+      },
+      "IZ2S-ADV-Loader-Windows-x64.zip": {
+        "bytes": 4844007,
+        "sha256": "0a210e4eb77af372355022cb0fe01fbd29972ac043c231a55c01db266fd9ce1a"
+      },
+      "IZ2S-ADV-Loader-macOS.zip": {
+        "bytes": 9334532,
+        "sha256": "d0aa7cb737b9af64c294601dbb70be0b2eb1ccbac3e796320e675189eed92009"
+      }
+    },
+    "checksums": {
+      "file": "dist/RELEASE-SHA256SUMS.txt",
+      "bytes": 935,
+      "sha256": "765ddf70b7dacbfee0521289de9642b979ca36b752281116c816d96a70aa6700"
+    }
+  },
+  "parityReport": "esp32/reports/tcp-loader-parity.json",
+  "checks": {
+    "hostCheck": "passed: sh esp32/tests/run-host.sh",
+    "pythonTests": 22,
+    "bundleTests": 4,
+    "originalLoaderTests": 7,
+    "engineCheck": "passed: node engines/iz2sciv-core/tools/check.mjs",
+    "firmwareBuild": "passed with ESP-IDF v6.1",
+    "packageCheck": "passed: python3 esp32/tools/flash.py <package> --check; no device opened",
+    "payloadOriginalBaseline": "passed: patched 0.7.1 loader artifacts and payload contents match the pinned baseline",
+    "linuxLoaderSmoke": "passed: /api/meta reports 0.7.1 and matching firmware/payload hashes",
+    "sdBootstrapPolicy": "bootstrap, ro/main and hen/main validated structurally; /kaihen/bin/bootstrap.bin and legacy /kaihen/bootstrap.bin accepted; KaiHEN 1.0.0 files pass structural validation",
+    "loaderWebSerialFix": "64 KiB Web Serial buffer, guarded trace logging and max 4 in-flight readFlash packets for reliable 2 MiB payload readback",
+    "releaseLoaderArchives": "All desktop loader archives are ZIP and include licenses/ notices"
+  },
+  "hardware": {
+    "flashed": false,
+    "reason": "Local build only; no Cardputer ADV was connected."
+  },
+  "switchInstallation": {
+    "consoleInstalled": false,
+    "consoleLaunchVerified": false,
+    "pending": "Flash the 0.7.1 ADV firmware and install the 0.7.1 DualBoot save through WIRELESS lobby, then verify Load Game on Switch."
+  }
+}

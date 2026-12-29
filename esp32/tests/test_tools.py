@@ -64,7 +64,7 @@ def release(directory):
         (directory / name).write_bytes(data)
         files.append({'file': name, 'role': role, 'bytes': len(data), 'sha256': sha(data)})
     manifest = {'format': 'iz2s.esp32.package.v2', 'board': 'cardputer-adv', 'chip': 'esp32s3',
-                'flashBytes': 0x800000, 'version': '0.7.0-OriginalLoader',
+                'flashBytes': 0x800000, 'version': '0.7.1-OriginalLoader',
                 'deployment': 'preserve-existing-M5Launcher', 'requiresDeviceSpecificPlan': True,
                 'cardputerSdRequired': False, 'keysIncluded': False, 'hardwareValidated': False,
                 'bootRevision': 'test-boot', 'requirements': REQUIREMENTS, 'files': files}
@@ -87,7 +87,7 @@ def bundle(directory):
         (kit / name).write_bytes(data)
     data = payload()
     (directory / 'storage.bin').write_bytes(data)
-    manifest = {'format': 'iz2s.esp32.bundle.v2', 'board': 'cardputer-adv', 'version': '0.7.0',
+    manifest = {'format': 'iz2s.esp32.bundle.v2', 'board': 'cardputer-adv', 'version': '0.7.1',
                 'storageFormat': 'iz2s.flash-payload.v1', 'cardputerSdRequired': False,
                 'baselineCommit': 'test', 'bootRevision': 'test-boot',
                 'layoutSha256': sha((ESP32 / 'board.json').read_bytes()),

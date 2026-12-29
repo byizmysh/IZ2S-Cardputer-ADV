@@ -113,10 +113,10 @@ test('only four network statements differ; complete 0.7.0 loader survives the ac
   assert(!decoded.includes('cardputer_udp_loader'));
   console.log('Original PC 0.7.0 loader except four network statements: 24 fragments, actual decoder round trip passed.');
 });
-test('all five save artifacts and payload contents still equal original PC 0.7.0',()=>{
+test('all five save artifacts and payload contents match the pinned ADV 0.7.1 baseline',()=>{
   verifyOriginal({stage:Buffer.from(built.image.stage),installer:Buffer.from(built.bootstrap),template,save});
   assert.equal(createHash('sha256').update(payload).digest('hex'),
-    'de01fe26762a5d2b0e52a795f9f326e1eb0cc8e23a4b2296909c8ec4cba4241d');
+    '8ebf7c2ad95a8a6b154bd42f05abceb6fd20f3f298602e78cf05c91308048823');
 });
 test('actual C TCP sender emits all six exact PC programs despite partial writes and EAGAIN',async()=>{
   const c=await captured(0);

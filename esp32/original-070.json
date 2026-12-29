@@ -4,23 +4,23 @@
   "loaderSourceSha256": "0bf0f313876f57fdecce5515cd4247083f6fe4e7cf633d112077a1157de608bd",
   "codecSourceSha256": "3e215e42c8708ba0c32b8b7512a8532c10a9dd57fa70c2044c4c7a74e538100d",
   "standalone": {
-    "bytes": 515033,
-    "sha256": "ebc0d658ae0bcf1922b22dcf476560bd6af3499a84057741392746a030a3d08a"
+    "bytes": 513493,
+    "sha256": "746a7caa7aea545969b15df0930b8a40ca8245d7b66024f9ed6ebce7a8463ff0"
   },
   "stage": {
-    "bytes": 191580,
-    "sha256": "0a6b5e2a9a99f79fa5497236e794065d9ce29a58fc79c8167e55c1decdce8263"
+    "bytes": 190016,
+    "sha256": "9405ec4609a95ebcc9442d1fa70d098740584e6ca5e621b8c26c1ff9389c6e01"
   },
   "installer": {
-    "bytes": 213977,
-    "sha256": "b1a05b61fc31652602d95c091e212cc23ca69578149d5570b7f774a549feec20"
+    "bytes": 212413,
+    "sha256": "731f3d8fbf11c34b6e27c32bf8f71439279c5de731f948f55bff52c51a058350"
   },
   "template": {
     "bytes": 1159730,
     "sha256": "32fa8a0d6dd0a480d8e541e63ea44c4619bc6f7be4282cfc3cb6a4f6d305dfae"
   },
   "save": {
-    "bytes": 1543095,
-    "sha256": "ff00a5ba45528bb20c7a5dd2a1875aa58a9c567c09128256b78507a65264d2d1"
+    "bytes": 1539967,
+    "sha256": "51578dfba12d288481df48a50998e21c2a8f0bedceb19f6090744ef333e38be1"
   }
 }

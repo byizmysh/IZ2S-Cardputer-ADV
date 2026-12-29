@@ -1,9 +1,9 @@
-IZ2S ADV Loader 0.7.0
+IZ2S ADV Loader 0.7.1
 =====================
 
 What this does
 --------------
-Performs a full install of IZ2S ADV 0.7.0 on an M5Stack Cardputer ADV
+Performs a full install of IZ2S ADV 0.7.1 on an M5Stack Cardputer ADV
 (ESP32-S3FN8, 8 MiB flash) over USB.
 
 The loader reads the current partition table and detects M5Launcher:

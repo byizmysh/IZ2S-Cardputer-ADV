@@ -16,8 +16,8 @@
   "wireProgramsForFixedTestToken": [
     {
       "index": 0,
-      "bytes": 214002,
-      "sha256": "2c8633079520ea669de2c461a994d455a7e59d773bbb70e29fa9514399047538",
+      "bytes": 212438,
+      "sha256": "5bfed63e6687e14efb15752b5b27c8d024c05dc911a07bd257ddfe61dc58ec17",
       "timeoutMs": 60000
     },
     {
@@ -51,7 +51,7 @@
       "timeoutMs": 300000
     }
   ],
-  "finalSaveSha256": "ff00a5ba45528bb20c7a5dd2a1875aa58a9c567c09128256b78507a65264d2d1",
+  "finalSaveSha256": "51578dfba12d288481df48a50998e21c2a8f0bedceb19f6090744ef333e38be1",
   "test": "node esp32/tests/original-loader.test.mjs",
   "limitation": "Host simulation verifies exact program bytes and original savedata logic; native Switch execution and RF TCP transfer require owner acceptance."
 }

@@ -1,6 +1,6 @@
-# IZ2S ADV 0.7.0
+# IZ2S ADV 0.7.1
 
-IZ2S ADV 0.7.0 is a loader firmware and desktop installer for the **M5Stack Cardputer ADV** (ESP32-S3FN8, 8 MiB flash). It installs the IZ2S 0.7.0 DualBoot save to a Nintendo Switch 2 over an existing WIRELESS/LDN lobby.
+IZ2S ADV 0.7.1 is a loader firmware and desktop installer for the **M5Stack Cardputer ADV** (ESP32-S3FN8, 8 MiB flash). It installs the IZ2S 0.7.0 DualBoot save to a Nintendo Switch 2 over an existing WIRELESS/LDN lobby.
 
 ## Release assets
 
@@ -23,12 +23,12 @@ You must download the latest **`iz2sciv-core-sd.zip`** from the IZ2S Platform re
 
 The desktop loader does not include the Switch SD package. Extract `iz2sciv-core-sd.zip` to the root of the Switch microSD card and keep the existing `Nintendo` folder and personal files.
 
-## What's new in 0.7.0
+## What's new in 0.7.1
 
-- Updated to IZ2S 0.7.0 save and runtime handling, with the KaiHEN 20261219.1 runtime reference.
-- The kaiHEN bootstrap is validated structurally on the console instead of by a fixed size and SHA-256. Both `/kaihen/bin/bootstrap.bin` and the legacy `/kaihen/bootstrap.bin` path are accepted; compatible bootstrap rebuilds do not require a new save.
-- Desktop loaders now use a 64 KiB Web Serial buffer, guarded trace logging, and max 4 in-flight `readFlash` packets for reliable verification of the 2 MiB payload.
-- All desktop loader archives are ZIP files.
+- Compatibility fix for newer KaiHEN builds, including KaiHEN 1.0.0: `ro/main` and `hen/main` are now validated structurally as NSO images instead of requiring one fixed size and SHA-256. Compatible KaiHEN rebuilds no longer require a matching launch save update just to pass SD verification.
+- Bootstrap validation remains structural for both `/kaihen/bin/bootstrap.bin` and legacy `/kaihen/bootstrap.bin`; `game/main` continues to use its header check.
+- Firmware, payload, launcher and desktop loaders are rebuilt as version 0.7.1 with the updated IZ2SCiv loader.
+- Includes the 0.7.0 desktop loader fixes: ZIP archives, a 64 KiB Web Serial buffer, guarded trace logging, and max 4 in-flight `readFlash` packets for reliable verification of the 2 MiB payload.
 - Full install preserves a standard M5Launcher installation and its bootloader, NVS, otadata, and coredump; otherwise it creates a clean 8 MiB layout.
 - The loader writes firmware, payload, and the 76-byte CIVK key record, then verifies every written range before reset.
 
@@ -53,4 +53,4 @@ The desktop loader does not include the Switch SD package. Extract `iz2sciv-core
 - Full install erases data outside the preserved M5Launcher partitions. Back up anything you want to keep before installing.
 - Your own `prod.keys` is required with `aes_kek_generation_source`, `aes_key_generation_source`, `master_key_00`, and `master_key_12`. Keys are parsed locally in the browser and are not included in any release archive.
 - The desktop loader is local-only, serves files on `127.0.0.1`, and does not use the internet.
-- Firmware, desktop loaders, and packages in this release are version 0.7.0.
+- Firmware, desktop loaders, and packages in this release are version 0.7.1.

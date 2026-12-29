@@ -95,7 +95,7 @@ export async function prepareBundle(output, installKit) {
   assert.equal(board.id, 'cardputer-adv');
   assert.equal(board.flashBytes, 8 * 1024 * 1024);
   const pkg = JSON.parse(await fs.readFile(path.join(ROOT, 'package.json')));
-  assert.equal(pkg.version, '0.7.0', 'The ESP32 branch targets IZ2S 0.7.0');
+  assert.equal(pkg.version, '0.7.1', 'The ESP32 branch targets IZ2S ADV 0.7.1');
   assert(installKit, 'Supply the stock IZ2S 0.7.0 install kit with --install-kit');
   const {files, compatibility} = await readInstallKit(installKit);
   await buildPersistentImage({chain: true});

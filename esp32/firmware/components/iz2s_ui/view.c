@@ -126,7 +126,7 @@ bool iz2s_view_render(const iz2s_view_t *view, int y, int rows,
     rectangle(&canvas, 8, 3, 3, 14, theme->accent);
     text(&canvas, 17, 3, "IZ2S ADV", 2, theme->text, 8);
     text(&canvas, 125, 8, "ESP32-S3FN8", 1, theme->muted, 11);
-    text(&canvas, 202, 8, "0.7.0", 1, theme->muted, 5);
+    text(&canvas, 202, 8, "0.7.1", 1, theme->muted, 5);
     rectangle(&canvas, 0, 22, 240, 1, theme->track);
 
     if (view->menu) {
