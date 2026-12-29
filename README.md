@@ -1,4 +1,4 @@
-# IZ2S ADV 0.7.1 for M5Stack Cardputer ADV
+# IZ2S ADV for M5Stack Cardputer ADV
 
 [Downloads](#downloads) · [Installation](#installation) · [Updates](#updating-through-launcher) · [Troubleshooting](#troubleshooting) · [For developers](#for-developers) · [Authors](#authors-upstream-work-and-licenses)
 
